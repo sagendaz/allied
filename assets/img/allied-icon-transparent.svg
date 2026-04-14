@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="750px" height="749px" viewBox="0 0 750 749" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 61.2 (89653) - https://sketch.com -->
+    <title>AlliedIcon</title>
+    <desc>Navigating to New Possibilities</desc>
+    <defs>
+        <circle id="path-1" cx="375" cy="375" r="375"></circle>
+    </defs>
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="AlliedIcon" transform="translate(-125.000000, -81.000000)">
+            <g id="AlliedIcon" transform="translate(125.000000, 81.000000)">
+                <mask id="mask-2" fill="white">
+                    <use xlink:href="#path-1"></use>
+                </mask>
+                <g id="Mask"></g>
+                <g id="AlliedIcon" mask="url(#mask-2)">
+                    <path d="M375,0 C582.106781,0 750,167.893219 750,375 C750,412.32894 744.54574,448.383968 734.390687,482.41162 L546.601361,73.5 L546.601361,625.5 L654.062988,625.502239 C643.786323,636.942999 632.816296,647.74833 621.219037,657.852103 L235.637544,644.380871 C262.877453,687.650923 299.220895,722.749989 344.851059,748.800722 C151.841277,733.450698 0,571.957564 0,375 C0,167.893219 167.893219,0 375,0 Z M524.101361,34.5 L372.846357,385.055715 L269.101361,625.5 L524.101361,625.5 L524.101361,34.5 Z" id="Combined-Shape" fill="#023366"></path>
+                    <g id="Yacht" transform="translate(269.000000, 34.500000)"></g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>
