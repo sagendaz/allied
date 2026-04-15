@@ -35,7 +35,7 @@ body {
 /* Color Presets - These classes override global colors when applied to any section or element, providing reuse of the sam color scheme. */
 
 .light-background {
-  --background-color: #f5f8ff;
+  --background-color: #f4f9ff;
   --surface-color: #ffffff;
 }
 
@@ -428,16 +428,17 @@ h6 {
   padding-top: 50px;
 }
 /*--------------------------------------------------------------
-# Global Footer with Background Image + Parallax
+# Global Footer - Final Version (No White Gap)
 --------------------------------------------------------------*/
 .footer {
   color: #ffffff;
   background-color: transparent;
   font-size: 14px;
-  padding-bottom: 40px;           /* Reduced to avoid white gap */
+  padding: 90px 0 80px 0;        /* Balanced top/bottom padding */
   position: relative;
   overflow: hidden;
-  min-height: 360px;
+  min-height: 380px;             /* Slightly taller to ensure coverage */
+  margin-bottom: 0;
 }
 
 /* Background Image */
@@ -450,15 +451,15 @@ h6 {
   background-repeat: no-repeat;
   z-index: -1;
   transform: translateY(0);
-  transition: transform 0.12s ease-out;
+  transition: transform 0.1s linear;
 }
 
-/* Dark overlay for readability */
+/* Strong dark overlay */
 .footer-bg::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(10, 31, 61, 0.72);   /* Stronger dark navy overlay */
+  background: rgba(10, 31, 61, 0.78);   /* Stronger overlay for safety */
   z-index: -1;
 }
 
@@ -466,7 +467,6 @@ h6 {
 .footer-content {
   position: relative;
   z-index: 2;
-  padding-top: 70px;
 }
 
 /* Text Styling */
@@ -478,7 +478,7 @@ h6 {
 }
 
 .footer a:hover {
-  color: var(--contrast-color);
+  color: var(--accent-color);
 }
 
 .footer .footer-contact p {
@@ -487,10 +487,6 @@ h6 {
 }
 
 /* Social Icon */
-.social-links {
-  margin-top: 20px;
-}
-
 .social-links a {
   display: flex;
   align-items: center;
@@ -505,10 +501,11 @@ h6 {
 }
 
 .social-links a:hover {
-  color: var(--contrast-color);
-  border-color: var(--contrast-color);
+  color: var(--accent-color);
+  border-color: var(--accent-color);
   transform: scale(1.12);
 }
+
 
 /*--------------------------------------------------------------
 # Preloader
@@ -1097,32 +1094,88 @@ section,
 }
 
 /* Partner Links */
-.partner-link {
+
+.overseas-partners {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 12px;
+}
+
+.overseas-partners .partner-item {
+  margin-right: 32px;        /* This adds horizontal space only */
+}
+
+.partner-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.country-label {
+  font-weight: 600;
   color: var(--accent-color);
-  text-decoration: underline;
-  transition: all 0.3s ease;
-  display: inline-block;
+  white-space: nowrap;
+  min-width: 40px;
 }
 
-.partner-link:hover {
-  color: color-mix(in srgb, var(--accent-color), transparent 20%);
-  transform: scale(1.08);           /* Same slight expand as Japan logos */
-  text-decoration: none;
+.partner-item .logo-wrapper {
+  height: 46px;
+  width: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 8px 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  transition: transform 0.3s ease;
 }
 
-/* Japan Logos */
+.partner-item .logo-wrapper:hover {
+  transform: scale(1.06);
+}
+
+.partner-item img {
+  max-height: 100% !important;
+  max-width: 100% !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain !important;
+}
+
+/* Japan Logos - Consistent Sizing */
 .japan-logos {
   display: flex;
   flex-wrap: wrap;
-  gap: 28px;
+  gap: 32px;
   align-items: center;
+  justify-content: flex-start;
+}
+
+.japan-logos .logo-wrapper {
+  height: 45px;                    /* Fixed height box */
+  width: 250px;                    /* Fixed width to keep alignment clean */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 8px 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);   /* subtle clean look */
+  transition: transform 0.3s ease;
+}
+
+.japan-logos .logo-wrapper:hover {
+  transform: scale(1.06);
 }
 
 .japan-logos img {
-  height: 40px;     
-  width: auto;
-  object-fit: contain;          
-  transition: transform 0.3s ease;
+  max-height: 100% !important;
+  max-width: 100% !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain !important;
 }
 
 .japan-logos img:hover {
@@ -1252,4 +1305,26 @@ section,
   background-color: color-mix(in srgb, var(--accent-color), transparent 15%);
   border-color: var(--accent-color);
   color: #ffffff !important;
+}
+
+/* Contact Section - Mobile: Vertical Stack with Normal Icon Size */
+@media (max-width: 992px) {
+  
+  .contact .info-item {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px;                    /* Nice spacing between icon and text */
+    margin-bottom: 28px;
+  }
+
+  .contact .info-item i {
+    width: 44px !important;       /* Keep original size */
+    height: 44px !important;
+    font-size: 20px !important;
+    flex-shrink: 0;
+  }
+
+  .contact .info-item h4 {
+    margin-bottom: 2px;
+  }
 }
