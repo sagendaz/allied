@@ -1098,8 +1098,8 @@ section,
 .overseas-partners {
   display: flex;
   flex-wrap: wrap;
-  gap: 24px;
-  margin-top: 12px;
+  gap: 18px;
+  margin-top: 6px;
 }
 
 .overseas-partners .partner-item {
