@@ -617,6 +617,28 @@ h6 {
   opacity: 1;
 }
 
+/* On narrow screens the 50px control sits on top of full-width cards.
+   Shrink it into the corner and give columns a right inset so the
+   card edge stays clear. Section titles keep the normal container
+   width. Desktop rules above are unchanged. */
+@media (max-width: 575.98px) {
+  .scroll-top {
+    right: 8px;
+    bottom: 12px;
+    width: 36px;
+    height: 36px;
+  }
+
+  .scroll-top i {
+    font-size: 22px;
+  }
+
+  main .container > .row > [class*="col-"],
+  #footer .container > .row > [class*="col-"] {
+    padding-right: calc(var(--bs-gutter-x) * 0.5 + 40px);
+  }
+}
+
 /*--------------------------------------------------------------
 # Disable aos animation delay on mobile devices
 --------------------------------------------------------------*/
@@ -624,6 +646,15 @@ h6 {
   [data-aos-delay] {
     transition-delay: 0 !important;
   }
+}
+
+/* AOS sets opacity:0 on [data-aos] and only reveals .aos-animate.
+   It writes data-aos-duration on body when init succeeds. If the
+   script never runs, keep those elements visible. */
+body:not([data-aos-duration]) [data-aos] {
+  opacity: 1 !important;
+  transform: none !important;
+  pointer-events: auto !important;
 }
 
 /*--------------------------------------------------------------
