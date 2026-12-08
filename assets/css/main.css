@@ -531,26 +531,32 @@ h6 {
   border-radius: 50%;
   animation-timing-function: cubic-bezier(0, 1, 1, 0);
   position: absolute;
-  left: 50%;
+  /* Dots are 13px tall. Pin the box to the vertical center; the
+     scale/translate animations replace transform, so top is used instead. */
+  top: calc(50% - 6.5px);
 }
 
+/* The four dots use left edges 8, 8, 32, and 56 (right edge 69).
+   Shift that whole cluster so its center sits on 50%. The previous
+   offsets were 50% plus those edges, which left the group ~40px right
+   of center on every width. */
 #preloader div:nth-child(1) {
-  left: calc(50% + 8px);
+  left: calc(50% - 30.5px);
   animation: animate-preloader-1 0.6s infinite;
 }
 
 #preloader div:nth-child(2) {
-  left: calc(50% + 8px);
+  left: calc(50% - 30.5px);
   animation: animate-preloader-2 0.6s infinite;
 }
 
 #preloader div:nth-child(3) {
-  left: calc(50% + 32px);
+  left: calc(50% - 6.5px);
   animation: animate-preloader-2 0.6s infinite;
 }
 
 #preloader div:nth-child(4) {
-  left: calc(50% + 56px);
+  left: calc(50% + 17.5px);
   animation: animate-preloader-3 0.6s infinite;
 }
 
@@ -617,10 +623,8 @@ h6 {
   opacity: 1;
 }
 
-/* On narrow screens the 50px control sits on top of full-width cards.
-   Shrink it into the corner and give columns a right inset so the
-   card edge stays clear. Section titles keep the normal container
-   width. Desktop rules above are unchanged. */
+/* Narrow screens only: a smaller control, tucked into the corner.
+   Column padding stays symmetric so cards remain centered. */
 @media (max-width: 575.98px) {
   .scroll-top {
     right: 8px;
@@ -631,11 +635,6 @@ h6 {
 
   .scroll-top i {
     font-size: 22px;
-  }
-
-  main .container > .row > [class*="col-"],
-  #footer .container > .row > [class*="col-"] {
-    padding-right: calc(var(--bs-gutter-x) * 0.5 + 40px);
   }
 }
 
